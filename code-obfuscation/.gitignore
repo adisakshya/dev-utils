@@ -1,0 +1,11 @@
+# Build artifacts produced by `python build/setup.py build_ext --inplace`.
+build/*.pyx
+build/*.c
+build/*.so
+build/*.egg-info/
+build/build/
+
+# Keep one committed sample .so for the reversibility demo.
+!build/csv_reader.sample.so
+
+data/sample.csv
