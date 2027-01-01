@@ -82,8 +82,7 @@ code-obfuscation/
 ├── data/
 │   └── generate_dummy_csv.py    # generates ~500 rows of dummy data
 ├── build/
-│   ├── setup.py                 # Cython build config
-│   └── csv_reader.sample.so     # committed sample build (see below)
+│   └── setup.py                 # Cython build config (the .so is built locally)
 ├── compare_outputs.py           # asserts .py CLI output == .so import output
 └── demonstrate_reversibility.sh # cat/strings/hexdump: .py vs .so
 ```
@@ -138,13 +137,15 @@ From `code-obfuscation/`:
    Python source or bytecode comes back — just an ELF binary and a handful
    of embedded symbol names.
 
-## About the committed sample `.so`
+## Build locally before running the demo
 
-`build/csv_reader.sample.so` is a pre-built copy of the compiled extension,
-checked in so `demonstrate_reversibility.sh` and `compare_outputs.py` have
-something to inspect without requiring a local build toolchain just to look
-at the demo. It's a normal build output (renamed from the
-`cythonize`/`build_ext`-generated filename) and isn't guaranteed to load on
-every Python version/platform — rebuild locally with the steps above for
-your own environment; everything else in `.gitignore` under `build/` is
-still ignored as a regenerable artifact.
+No compiled binary is committed. A `.so` is specific to one Python version,
+operating system and CPU architecture, so it would not load on most other
+machines. Run the build in step 3 first; `compare_outputs.py` and
+`demonstrate_reversibility.sh` both stop with a message telling you to build
+if no `build/csv_reader*.so` exists. Build outputs (`.pyx`, `.c`, `.so`,
+`egg-info`) are ignored by git, and `setup.py` and `src/` stay tracked.
+
+Platform limits: the demo was checked on Linux with gcc. `strings`,
+`hexdump`/`od` and the `.so` suffix are Linux-style; on macOS or Windows the
+extension suffix and tooling differ, and the script is untested there.
